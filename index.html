@@ -1,0 +1,2786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxora AI — AI-Powered Career Operating System</title>
+    <meta name="description" content="Luxora AI is your AI-powered career operating system. Find jobs, internships, build resumes, and accelerate your career with premium tools.">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0a0f;
+            --primary-light: #1a1a2e;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-premium: 0 20px 60px -12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 30px 80px -20px rgba(108, 92, 231, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-sans);
+            background: #fff;
+            color: #0a0a0f;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--shadow-premium);
+            border-radius: var(--radius-md);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px -6px rgba(108, 92, 231, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -8px rgba(108, 92, 231, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #0a0a0f;
+            border: 1.5px solid #e2e8f0;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(108, 92, 231, 0.04);
+        }
+        .section-padding {
+            padding: 100px 24px;
+        }
+        .max-w-content {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .heading-xl {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+        }
+        .heading-lg {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+        }
+        .heading-md {
+            font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .text-balance {
+            text-wrap: balance;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: rgba(108, 92, 231, 0.08);
+            color: var(--accent);
+            border: 1px solid rgba(108, 92, 231, 0.12);
+        }
+        .chip-light {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #4a4a5a;
+            transition: color 0.2s;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .nav-link:hover {
+            color: #0a0a0f;
+        }
+        .nav-link.active {
+            color: var(--accent);
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .bento-cell {
+            border-radius: var(--radius-md);
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            box-shadow: var(--shadow-premium);
+            transition: all 0.3s ease;
+        }
+        .bento-cell:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .bento-cell.primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+        }
+        .bento-cell.dark {
+            background: #0a0a0f;
+            color: #fff;
+            border-color: #1a1a2e;
+        }
+        .job-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border: 1px solid #eef2f6;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .job-card:hover {
+            border-color: var(--accent-light);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        .company-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #f4f6f9;
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            background: #fff;
+            font-family: var(--font-sans);
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.08);
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: #0a0a0f;
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.success {
+            background: #0f2e1a;
+            border-left: 4px solid #2ecc71;
+        }
+        .toast.error {
+            background: #2e0f0f;
+            border-left: 4px solid #e74c3c;
+        }
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) var(--pct, 0%), #eef2f6 var(--pct, 0%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .progress-ring-inner {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .resume-template {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+        }
+        .resume-template:hover,
+        .resume-template.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.08);
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            background: transparent;
+            border: 1.5px solid #e2e8f0;
+            color: #4a4a5a;
+        }
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .dark-mode .glass-card {
+            background: rgba(20, 20, 30, 0.8);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        .dark-mode .job-card {
+            background: #14141e;
+            border-color: #1e1e30;
+        }
+        .dark-mode .job-card:hover {
+            border-color: var(--accent);
+        }
+        .dark-mode .input-field {
+            background: #14141e;
+            border-color: #1e1e30;
+            color: #fff;
+        }
+        .dark-mode .input-field:focus {
+            border-color: var(--accent);
+        }
+        .dark-mode .bento-cell {
+            background: rgba(20, 20, 30, 0.7);
+            border-color: #1e1e30;
+        }
+        .dark-mode .bento-cell.dark {
+            background: #0a0a0f;
+        }
+        .dark-mode .modal-content {
+            background: #14141e;
+            color: #fff;
+        }
+        .dark-mode body {
+            background: #0a0a0f;
+            color: #f0f0f5;
+        }
+        .dark-mode .nav-link {
+            color: #8888a0;
+        }
+        .dark-mode .nav-link:hover {
+            color: #fff;
+        }
+        .dark-mode .btn-secondary {
+            border-color: #2a2a40;
+            color: #f0f0f5;
+        }
+        .dark-mode .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+        .dark-mode .glass {
+            background: rgba(20, 20, 30, 0.7);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        .dark-mode .resume-template {
+            background: #14141e;
+            border-color: #1e1e30;
+        }
+        .dark-mode .resume-template:hover,
+        .dark-mode .resume-template.active {
+            border-color: var(--accent);
+        }
+        .dark-mode .company-logo {
+            background: #1e1e30;
+        }
+        .dark-mode .chip {
+            background: rgba(108, 92, 231, 0.15);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .fade-in-delay-1 {
+            animation-delay: 0.1s;
+        }
+        .fade-in-delay-2 {
+            animation-delay: 0.2s;
+        }
+        .fade-in-delay-3 {
+            animation-delay: 0.3s;
+        }
+        .fade-in-delay-4 {
+            animation-delay: 0.4s;
+        }
+        .fade-in-delay-5 {
+            animation-delay: 0.5s;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .section-padding {
+                padding: 60px 20px;
+            }
+            .modal-content {
+                padding: 28px;
+            }
+            .toast {
+                bottom: 16px;
+                right: 16px;
+                left: 16px;
+                max-width: none;
+            }
+        }
+        .page-enter {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .stat-card {
+            padding: 24px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            text-align: center;
+        }
+        .dark-mode .stat-card {
+            background: rgba(20, 20, 30, 0.6);
+            border-color: #1e1e30;
+        }
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #fff;
+            padding: 8px 8px 8px 20px;
+            border-radius: 60px;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+        }
+        .search-bar:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.1);
+        }
+        .dark-mode .search-bar {
+            background: #14141e;
+            border-color: #1e1e30;
+        }
+        .dark-mode .search-bar:focus-within {
+            border-color: var(--accent);
+        }
+        .search-bar input {
+            flex: 1;
+            min-width: 160px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            padding: 10px 0;
+            background: transparent;
+            font-family: var(--font-sans);
+        }
+        .dark-mode .search-bar input {
+            color: #fff;
+        }
+        .dark-mode .search-bar input::placeholder {
+            color: #6666a0;
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.03em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dark-mode-toggle {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            color: #4a4a5a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dark-mode-toggle:hover {
+            background: rgba(108, 92, 231, 0.08);
+        }
+        .dark-mode .dark-mode-toggle {
+            color: #f0f0f5;
+        }
+        .mobile-menu {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none !important;
+            }
+            .mobile-menu {
+                display: flex;
+            }
+        }
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+        }
+        .dark-mode .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108, 92, 231, 0.12) 0%, transparent 70%);
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--accent);
+        }
+        .dark-mode .feature-icon {
+            background: rgba(108, 92, 231, 0.2);
+        }
+        .footer-link {
+            color: #4a4a5a;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .footer-link:hover {
+            color: var(--accent);
+        }
+        .dark-mode .footer-link {
+            color: #8888a0;
+        }
+        .dark-mode .footer-link:hover {
+            color: var(--accent-light);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge-green {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-blue {
+            background: #cce5ff;
+            color: #004085;
+        }
+        .badge-purple {
+            background: #e8d5ff;
+            color: #5a2d8a;
+        }
+        .dark-mode .badge-green {
+            background: #1a3a2a;
+            color: #7ddaa0;
+        }
+        .dark-mode .badge-blue {
+            background: #1a2a3a;
+            color: #7db8ff;
+        }
+        .dark-mode .badge-purple {
+            background: #2a1a3a;
+            color: #c8a0ff;
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #eef2f6 25%, #f8fafc 50%, #eef2f6 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        .dark-mode .skeleton {
+            background: linear-gradient(90deg, #1a1a2e 25%, #22223a 50%, #1a1a2e 75%);
+            background-size: 200% 100%;
+        }
+        .roadmap-node {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            position: relative;
+        }
+        .roadmap-node::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 48px;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .roadmap-node:last-child::before {
+            display: none;
+        }
+        .dark-mode .roadmap-node::before {
+            background: #1e1e30;
+        }
+        .roadmap-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-left: 2px solid #e2e8f0;
+            padding-left: 24px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .dark-mode .timeline-item {
+            border-color: #1e1e30;
+        }
+    </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i id="toast-icon" class="fas fa-check-circle"></i>
+        <span id="toast-msg">Success</span>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Welcome back</h2>
+                <button onclick="closeLoginModal()" class="text-2xl leading-none text-gray-400 hover:text-gray-600 transition">&times;</button>
+            </div>
+            <form id="login-form" onsubmit="return handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1.5">Email</label>
+                    <input type="email" class="input-field" placeholder="you@example.com" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-1.5">Password</label>
+                    <input type="password" class="input-field" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary w-full justify-center">Sign In</button>
+                <p class="text-sm text-center mt-4 text-gray-500">
+                    Don't have an account? <a href="#" onclick="closeLoginModal(); navigate('signup'); return false;" class="text-[var(--accent)] font-medium hover:underline">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== APP SHELL ===== -->
+    <div id="app" class="min-h-screen flex flex-col transition-colors duration-300">
+
+        <!-- HEADER -->
+        <header id="main-header" class="sticky top-0 z-50 glass border-b border-gray-100/60 dark:border-white/5">
+            <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 md:h-20">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+                        <div class="w-9 h-9 rounded-xl bg-[var(--accent-gradient)] flex items-center justify-center text-white font-extrabold text-sm">L</div>
+                        <span class="logo-text text-xl">Luxora AI</span>
+                    </div>
+
+                    <!-- Desktop Nav -->
+                    <nav class="desktop-nav flex items-center gap-6">
+                        <a class="nav-link" data-page="home">Home</a>
+                        <a class="nav-link" data-page="jobs">Jobs</a>
+                        <a class="nav-link" data-page="internships">Internships</a>
+                        <a class="nav-link" data-page="companies">Companies</a>
+                        <a class="nav-link" data-page="roadmaps">Roadmaps</a>
+                        <a class="nav-link" data-page="about">About</a>
+                    </nav>
+
+                    <!-- Right -->
+                    <div class="flex items-center gap-3">
+                        <button class="dark-mode-toggle" id="dark-mode-btn" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon" id="dark-icon"></i>
+                        </button>
+                        <div id="auth-btns" class="flex items-center gap-2">
+                            <button class="btn-secondary text-sm py-2 px-5" onclick="openLoginModal()">Sign In</button>
+                            <button class="btn-primary text-sm py-2 px-5" onclick="navigate('signup')">Get Started</button>
+                        </div>
+                        <div id="user-menu" class="hidden items-center gap-3">
+                            <button class="btn-primary text-sm py-2 px-5" onclick="navigate('dashboard-candidate')">Dashboard</button>
+                            <div class="relative">
+                                <button id="user-avatar-btn" class="w-9 h-9 rounded-full bg-[var(--accent-gradient)] text-white font-bold text-sm flex items-center justify-center cursor-pointer">U</button>
+                            </div>
+                        </div>
+                        <!-- Mobile menu toggle -->
+                        <button class="mobile-menu text-2xl text-gray-600 dark:text-gray-300" onclick="toggleMobileNav()">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile nav dropdown -->
+            <div id="mobile-nav" class="hidden border-t border-gray-100 dark:border-white/5 bg-white/95 dark:bg-[#0a0a0f]/95 backdrop-blur-xl px-4 py-4">
+                <div class="flex flex-col gap-3">
+                    <a class="nav-link py-2" data-page="home" onclick="navigate('home')">Home</a>
+                    <a class="nav-link py-2" data-page="jobs" onclick="navigate('jobs')">Jobs</a>
+                    <a class="nav-link py-2" data-page="internships" onclick="navigate('internships')">Internships</a>
+                    <a class="nav-link py-2" data-page="companies" onclick="navigate('companies')">Companies</a>
+                    <a class="nav-link py-2" data-page="roadmaps" onclick="navigate('roadmaps')">Roadmaps</a>
+                    <a class="nav-link py-2" data-page="about" onclick="navigate('about')">About</a>
+                    <hr class="dark:border-white/5">
+                    <div id="mobile-auth" class="flex gap-2 pt-1">
+                        <button class="btn-secondary text-sm py-2 px-5 flex-1" onclick="openLoginModal()">Sign In</button>
+                        <button class="btn-primary text-sm py-2 px-5 flex-1" onclick="navigate('signup')">Get Started</button>
+                    </div>
+                    <button id="mobile-dash-btn" class="btn-primary text-sm py-2 px-5 hidden" onclick="navigate('dashboard-candidate')">Dashboard</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main id="main-content" class="flex-1">
+            <!-- Dynamic pages render here -->
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="main-footer" class="border-t border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-[#0a0a0f]/80">
+            <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-10">
+                    <div class="col-span-2 md:col-span-2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-9 h-9 rounded-xl bg-[var(--accent-gradient)] flex items-center justify-center text-white font-extrabold text-sm">L</div>
+                            <span class="logo-text text-xl">Luxora AI</span>
+                        </div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xs">Your AI-powered career operating system. Land your dream job with intelligent tools, premium insights, and a community that cares.</p>
+                        <div class="flex gap-3 mt-5">
+                            <a class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:text-[var(--accent)] transition cursor-pointer"><i class="fab fa-twitter"></i></a>
+                            <a class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:text-[var(--accent)] transition cursor-pointer"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:text-[var(--accent)] transition cursor-pointer"><i class="fab fa-github"></i></a>
+                            <a class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:text-[var(--accent)] transition cursor-pointer"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-gray-400">Platform</h4>
+                        <div class="flex flex-col gap-2.5">
+                            <a class="footer-link" onclick="navigate('jobs')">Browse Jobs</a>
+                            <a class="footer-link" onclick="navigate('internships')">Internships</a>
+                            <a class="footer-link" onclick="navigate('companies')">Companies</a>
+                            <a class="footer-link" onclick="navigate('roadmaps')">Roadmaps</a>
+                            <a class="footer-link" onclick="navigate('resume-builder')">Resume Builder</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-gray-400">Resources</h4>
+                        <div class="flex flex-col gap-2.5">
+                            <a class="footer-link" onclick="navigate('about')">About Us</a>
+                            <a class="footer-link" onclick="navigate('contact')">Contact</a>
+                            <a class="footer-link" onclick="navigate('faq')">FAQ</a>
+                            <a class="footer-link" onclick="navigate('privacy')">Privacy Policy</a>
+                            <a class="footer-link">Support</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-gray-400">For Recruiters</h4>
+                        <div class="flex flex-col gap-2.5">
+                            <a class="footer-link" onclick="navigate('dashboard-recruiter')">Post a Job</a>
+                            <a class="footer-link">Recruiter Dashboard</a>
+                            <a class="footer-link">Pricing</a>
+                            <a class="footer-link">Talent Search</a>
+                            <a class="footer-link">Analytics</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-100 dark:border-white/5 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+                    <p>© 2026 Luxora AI. All rights reserved.<br>Created and developed by Kavy Soni</p>
+                    <p class="flex gap-4">
+                        <span class="cursor-pointer hover:text-[var(--accent)]">Privacy</span>
+                        <span class="cursor-pointer hover:text-[var(--accent)]">Terms</span>
+                        <span class="cursor-pointer hover:text-[var(--accent)]">Cookies</span>
+                    </p>
+                </div>
+            </div>
+        
+<div class="glass-card p-6 mt-8 text-center" style="max-width:700px;margin:30px auto;">
+    <h3 class="text-xl font-bold">Created and developed by Kavy Soni</h3>
+    <p class="text-gray-500 mt-2">
+        Electronics & Communication Engineering Student • Frontend Developer • AI Enthusiast
+    </p>
+    <div class="flex justify-center gap-4 mt-4">
+        <a href="https://github.com/connectwithkavysoni-cyber" class="btn-primary">GitHub</a>
+        <a href="https://www.linkedin.com" class="btn-secondary">LinkedIn</a>
+    </div>
+</div>
+
+</footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA LAYER
+        // ============================================================
+
+        const COMPANIES = [
+            { id: 1, name: 'Google', logo: 'https://picsum.photos/80?random=101', location: 'Bengaluru', industry: 'Tech',
+                jobs: 12 },
+            { id: 2, name: 'Microsoft', logo: 'https://picsum.photos/80?random=102', location: 'Hyderabad',
+                industry: 'Tech', jobs: 18 },
+            { id: 3, name: 'Amazon', logo: 'https://picsum.photos/80?random=103', location: 'Bengaluru', industry: 'Tech',
+                jobs: 24 },
+            { id: 4, name: 'Flipkart', logo: 'https://picsum.photos/80?random=104', location: 'Bengaluru',
+                industry: 'E-commerce', jobs: 9 },
+            { id: 5, name: 'Swiggy', logo: 'https://picsum.photos/80?random=105', location: 'Bengaluru',
+                industry: 'Food Tech', jobs: 7 },
+            { id: 6, name: 'Zomato', logo: 'https://picsum.photos/80?random=106', location: 'Bengaluru',
+                industry: 'Food Tech', jobs: 8 },
+            { id: 7, name: 'Razorpay', logo: 'https://picsum.photos/80?random=107', location: 'Bengaluru',
+                industry: 'Fintech', jobs: 5 },
+            { id: 8, name: 'PhonePe', logo: 'https://picsum.photos/80?random=108', location: 'Bengaluru',
+                industry: 'Fintech', jobs: 6 },
+            { id: 9, name: 'Infosys', logo: 'https://picsum.photos/80?random=109', location: 'Bengaluru',
+                industry: 'IT Services', jobs: 30 },
+            { id: 10, name: 'TCS', logo: 'https://picsum.photos/80?random=110', location: 'Mumbai', industry: 'IT Services',
+                jobs: 45 },
+            { id: 11, name: 'Wipro', logo: 'https://picsum.photos/80?random=111', location: 'Bengaluru',
+                industry: 'IT Services', jobs: 22 },
+            { id: 12, name: 'HCL', logo: 'https://picsum.photos/80?random=112', location: 'Noida', industry: 'IT Services',
+                jobs: 20 },
+            { id: 13, name: 'Zoho', logo: 'https://picsum.photos/80?random=113', location: 'Chennai', industry: 'SaaS',
+                jobs: 14 },
+            { id: 14, name: 'Paytm', logo: 'https://picsum.photos/80?random=114', location: 'Noida', industry: 'Fintech',
+                jobs: 10 },
+            { id: 15, name: 'Meesho', logo: 'https://picsum.photos/80?random=115', location: 'Bengaluru',
+                industry: 'E-commerce', jobs: 11 },
+        ];
+
+        const JOBS = [
+            { id: 'j1', title: 'Senior Frontend Engineer', company: 'Google', companyId: 1, location: 'Bengaluru',
+                type: 'Full-time', category: 'Frontend Development', salary: '₹35L – ₹55L', posted: '2d ago',
+                logo: 'https://picsum.photos/80?random=101', tags: ['React', 'TypeScript', 'Next.js'], featured: true },
+            { id: 'j2', title: 'Backend Developer — Go', company: 'Amazon', companyId: 3, location: 'Bengaluru',
+                type: 'Full-time', category: 'Backend Development', salary: '₹30L – ₹50L', posted: '1d ago',
+                logo: 'https://picsum.photos/80?random=103', tags: ['Go', 'AWS', 'Docker'], featured: true },
+            { id: 'j3', title: 'AI/ML Engineer', company: 'Microsoft', companyId: 2, location: 'Hyderabad',
+                type: 'Full-time', category: 'AI/ML', salary: '₹40L – ₹65L', posted: '3d ago',
+                logo: 'https://picsum.photos/80?random=102', tags: ['Python', 'TensorFlow', 'PyTorch'], featured: true },
+            { id: 'j4', title: 'Full Stack Developer', company: 'Flipkart', companyId: 4, location: 'Bengaluru',
+                type: 'Full-time', category: 'Full Stack Development', salary: '₹25L – ₹40L', posted: '5d ago',
+                logo: 'https://picsum.photos/80?random=104', tags: ['React', 'Node.js', 'MongoDB'] },
+            { id: 'j5', title: 'Data Scientist', company: 'Swiggy', companyId: 5, location: 'Bengaluru', type: 'Full-time',
+                category: 'Data Science', salary: '₹28L – ₹45L', posted: '1w ago',
+                logo: 'https://picsum.photos/80?random=105', tags: ['Python', 'SQL', 'ML'] },
+            { id: 'j6', title: 'Product Manager', company: 'Zomato', companyId: 6, location: 'Bengaluru', type: 'Full-time',
+                category: 'Product Management', salary: '₹35L – ₹55L', posted: '4d ago',
+                logo: 'https://picsum.photos/80?random=106', tags: ['Strategy', 'Analytics', 'Agile'] },
+            { id: 'j7', title: 'Cloud Architect', company: 'Infosys', companyId: 9, location: 'Bengaluru', type: 'Full-time',
+                category: 'Cloud Computing', salary: '₹30L – ₹50L', posted: '1w ago',
+                logo: 'https://picsum.photos/80?random=109', tags: ['AWS', 'Azure', 'GCP'] },
+            { id: 'j8', title: 'Cybersecurity Analyst', company: 'TCS', companyId: 10, location: 'Mumbai', type: 'Full-time',
+                category: 'Cyber Security', salary: '₹18L – ₹30L', posted: '6d ago',
+                logo: 'https://picsum.photos/80?random=110', tags: ['Security', 'Network', 'Compliance'] },
+            { id: 'j9', title: 'UI/UX Designer', company: 'Razorpay', companyId: 7, location: 'Bengaluru', type: 'Full-time',
+                category: 'UI/UX Design', salary: '₹22L – ₹38L', posted: '3d ago',
+                logo: 'https://picsum.photos/80?random=107', tags: ['Figma', 'Design Systems', 'Prototyping'] },
+            { id: 'j10', title: 'Frontend Developer (React)', company: 'Zoho', companyId: 13, location: 'Chennai',
+                type: 'Full-time', category: 'Frontend Development', salary: '₹15L – ₹25L', posted: '2w ago',
+                logo: 'https://picsum.photos/80?random=113', tags: ['React', 'JavaScript', 'CSS'] },
+            { id: 'j11', title: 'Backend Engineer (Java)', company: 'Wipro', companyId: 11, location: 'Bengaluru',
+                type: 'Full-time', category: 'Backend Development', salary: '₹14L – ₹24L', posted: '1w ago',
+                logo: 'https://picsum.photos/80?random=111', tags: ['Java', 'Spring', 'SQL'] },
+            { id: 'j12', title: 'DevOps Engineer', company: 'PhonePe', companyId: 8, location: 'Bengaluru',
+                type: 'Full-time', category: 'Cloud Computing', salary: '₹28L – ₹42L', posted: '2d ago',
+                logo: 'https://picsum.photos/80?random=108', tags: ['Kubernetes', 'Docker', 'CI/CD'] },
+        ];
+
+        const INTERNSHIPS = [
+            { id: 'i1', title: 'Frontend Engineering Intern', company: 'Google', companyId: 1, location: 'Bengaluru',
+                duration: '6 months', stipend: '₹1.2L/month', posted: '3d ago', logo: 'https://picsum.photos/80?random=101',
+                tags: ['React', 'TypeScript'], category: 'Frontend Development' },
+            { id: 'i2', title: 'Data Science Intern', company: 'Microsoft', companyId: 2, location: 'Hyderabad',
+                duration: '3 months', stipend: '₹1.0L/month', posted: '5d ago',
+                logo: 'https://picsum.photos/80?random=102', tags: ['Python', 'ML'], category: 'Data Science' },
+            { id: 'i3', title: 'Backend Intern (Go)', company: 'Amazon', companyId: 3, location: 'Bengaluru',
+                duration: '6 months', stipend: '₹1.1L/month', posted: '1w ago',
+                logo: 'https://picsum.photos/80?random=103', tags: ['Go', 'AWS'], category: 'Backend Development' },
+            { id: 'i4', title: 'UI/UX Design Intern', company: 'Flipkart', companyId: 4, location: 'Bengaluru',
+                duration: '3 months', stipend: '₹75K/month', posted: '4d ago',
+                logo: 'https://picsum.photos/80?random=104', tags: ['Figma', 'User Research'], category: 'UI/UX Design' },
+            { id: 'i5', title: 'AI/ML Intern', company: 'Razorpay', companyId: 7, location: 'Bengaluru', duration: '6 months',
+                stipend: '₹90K/month', posted: '2d ago', logo: 'https://picsum.photos/80?random=107',
+                tags: ['Python', 'NLP'], category: 'AI/ML' },
+            { id: 'i6', title: 'Product Management Intern', company: 'Swiggy', companyId: 5, location: 'Bengaluru',
+                duration: '3 months', stipend: '₹80K/month', posted: '1w ago',
+                logo: 'https://picsum.photos/80?random=105', tags: ['Analytics', 'Strategy'], category: 'Product Management' },
+        ];
+
+        const TESTIMONIALS = [
+            { name: 'Ananya Sharma', role: 'SDE at Google', text: 'Luxora AI completely transformed my job search. The AI resume builder helped me get a 95 ATS score and I landed my dream job within weeks.',
+                avatar: 'https://picsum.photos/100?random=201', rating: 5 },
+            { name: 'Rohit Verma', role: 'Data Scientist at Amazon', text: 'The career roadmaps and skill recommendations were incredibly accurate. It felt like having a personal career coach.',
+                avatar: 'https://picsum.photos/100?random=202', rating: 5 },
+            { name: 'Priya Patel', role: 'Frontend Engineer at Microsoft', text: 'I loved the premium job search experience. No spam, no noise — just high-quality opportunities that matched my profile perfectly.',
+                avatar: 'https://picsum.photos/100?random=203', rating: 5 },
+            { name: 'Arjun Singh', role: 'Product Manager at Flipkart', text: 'The recruiter dashboard is a game-changer. We hired our best talent through Luxora AI. Highly recommended for companies.',
+                avatar: 'https://picsum.photos/100?random=204', rating: 5 },
+        ];
+
+        const ROADMAPS = [
+            { title: 'Frontend Developer', steps: ['HTML/CSS', 'JavaScript', 'React/Vue', 'TypeScript', 'Next.js',
+                    'Full-Stack'
+                ], color: 'var(--accent)' },
+            { title: 'Data Scientist', steps: ['Python', 'Statistics', 'ML Algorithms', 'Deep Learning', 'MLOps',
+                    'Domain Expertise'
+                ], color: '#2ecc71' },
+            { title: 'DevOps Engineer', steps: ['Linux', 'Scripting', 'CI/CD', 'Containers', 'Cloud', 'Monitoring',
+                    'Security'
+                ], color: '#f39c12' },
+            { title: 'AI/ML Engineer', steps: ['Mathematics', 'Python', 'ML', 'Deep Learning', 'NLP/CV', 'Production ML'],
+                color: '#e74c3c' },
+        ];
+
+        const FAQ_DATA = [
+            { q: 'What is Luxora AI?', a: 'Luxora AI is an AI-powered career platform that helps job seekers find premium opportunities, build ATS-optimized resumes, and accelerate their careers with intelligent tools.' },
+            { q: 'Is Luxora AI free to use?', a: 'Yes, basic features are free. Premium plans unlock advanced AI tools, unlimited resume downloads, and priority applications.' },
+            { q: 'How does the ATS resume checker work?', a: 'Our AI analyzes your resume against industry standards and job descriptions, giving you a score out of 100 with actionable improvement suggestions.' },
+            { q: 'Can recruiters post jobs on Luxora AI?', a: 'Absolutely! Recruiters can create an account, post jobs, manage applications, and search for top talent using our intelligent matching system.' },
+            { q: 'How accurate are the AI career recommendations?', a: 'Our AI models are trained on millions of career trajectories and job market data points, providing highly personalized and accurate recommendations.' },
+        ];
+
+        const CATEGORIES = ['Frontend Development', 'Backend Development', 'Full Stack Development', 'AI/ML', 'Data Science',
+            'Cloud Computing', 'Cyber Security', 'UI/UX Design', 'Product Management'
+        ];
+
+        const LOCATIONS = ['Bengaluru', 'Hyderabad', 'Pune', 'Chennai', 'Mumbai', 'Delhi', 'Gurugram', 'Noida', 'Indore',
+            'Ahmedabad'
+        ];
+
+        // ============================================================
+        // AUTH STATE
+        // ============================================================
+
+        let currentUser = JSON.parse(localStorage.getItem('luxora_user')) || null;
+        let savedJobs = JSON.parse(localStorage.getItem('luxora_savedJobs')) || [];
+        let applications = JSON.parse(localStorage.getItem('luxora_applications')) || [];
+        let resumes = JSON.parse(localStorage.getItem('luxora_resumes')) || [];
+        let darkMode = localStorage.getItem('luxora_dark') === 'true';
+
+        // ============================================================
+        // UTILITY FUNCTIONS
+        // ============================================================
+
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = type === 'success' ? 'fas fa-check-circle' :
+                'fas fa-exclamation-circle';
+            t.className = `toast ${type} show`;
+            clearTimeout(t._hide);
+            t._hide = setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.add('open');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.remove('open');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value.trim();
+            if (!email) { showToast('Please enter your email', 'error'); return false; }
+            // Simulate login — create or fetch user
+            let user = JSON.parse(localStorage.getItem('luxora_user')) || null;
+            if (!user) {
+                user = {
+                    id: 'u_' + Date.now(),
+                    name: email.split('@')[0],
+                    email: email,
+                    role: 'candidate',
+                    avatar: 'https://picsum.photos/100?random=500'
+                };
+                localStorage.setItem('luxora_user', JSON.stringify(user));
+            }
+            currentUser = user;
+            localStorage.setItem('luxora_user', JSON.stringify(user));
+            closeLoginModal();
+            updateAuthUI();
+            renderPage(getCurrentPage());
+            showToast('Welcome back, ' + user.name + '!');
+            return false;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('luxora_user');
+            updateAuthUI();
+            renderPage(getCurrentPage());
+            showToast('Logged out successfully');
+        }
+
+        function updateAuthUI() {
+            const guestBtns = document.getElementById('auth-btns');
+            const userMenu = document.getElementById('user-menu');
+            const mobileAuth = document.getElementById('mobile-auth');
+            const mobileDash = document.getElementById('mobile-dash-btn');
+            if (currentUser) {
+                guestBtns.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                if (mobileAuth) mobileAuth.innerHTML =
+                    `<span class="text-sm text-gray-500">Hi, ${currentUser.name}</span>`;
+                if (mobileDash) { mobileDash.classList.remove('hidden');
+                    mobileDash.onclick = () => navigate('dashboard-candidate'); }
+                const avatarBtn = document.getElementById('user-avatar-btn');
+                if (avatarBtn) avatarBtn.textContent = currentUser.name.charAt(0).toUpperCase();
+            } else {
+                guestBtns.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+                if (mobileAuth) {
+                    mobileAuth.innerHTML = `
+                <button class="btn-secondary text-sm py-2 px-5 flex-1" onclick="openLoginModal()">Sign In</button>
+                <button class="btn-primary text-sm py-2 px-5 flex-1" onclick="navigate('signup')">Get Started</button>
+              `;
+                }
+                if (mobileDash) mobileDash.classList.add('hidden');
+            }
+        }
+
+        function isAuthenticated() { return !!currentUser; }
+
+        function requireAuth() {
+            if (!isAuthenticated()) {
+                openLoginModal();
+                return false;
+            }
+            return true;
+        }
+
+        function getCurrentPage() {
+            const hash = window.location.hash.replace('#/', '') || 'home';
+            return hash.split('/')[0];
+        }
+
+        function navigate(page) {
+            window.location.hash = '#/' + page;
+            renderPage(page);
+            document.getElementById('mobile-nav')?.classList?.add('hidden');
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav')?.classList?.toggle('hidden');
+        }
+
+        // ============================================================
+        // RENDER FUNCTIONS
+        // ============================================================
+
+        function renderNavLinks() {
+            const pages = [
+                { id: 'home', label: 'Home' },
+                { id: 'jobs', label: 'Jobs' },
+                { id: 'internships', label: 'Internships' },
+                { id: 'companies', label: 'Companies' },
+                { id: 'roadmaps', label: 'Roadmaps' },
+                { id: 'about', label: 'About' },
+            ];
+            return pages.map(p =>
+                `<a class="nav-link" data-page="${p.id}" onclick="navigate('${p.id}')">${p.label}</a>`
+            ).join('');
+        }
+
+        function renderCompanyLogos(companies) {
+            return companies.map(c =>
+                `<div class="flex items-center gap-3 px-5 py-3 bg-white/60 dark:bg-white/5 rounded-full border border-gray-100 dark:border-white/5">
+              <img src="${c.logo}" alt="${c.name}" class="w-8 h-8 rounded-full object-cover">
+              <span class="font-medium text-sm">${c.name}</span>
+            </div>`
+            ).join('');
+        }
+
+        function renderJobCard(job, isSaved) {
+            const saved = isSaved !== undefined ? isSaved : savedJobs.includes(job.id);
+            return `
+            <div class="job-card" data-job-id="${job.id}">
+              <div class="flex items-start gap-4">
+                <img src="${job.logo}" alt="${job.company}" class="company-logo" loading="lazy">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="text-sm text-gray-500">${job.company}</span>
+                    ${job.featured ? '<span class="badge badge-purple">Featured</span>' : ''}
+                  </div>
+                  <h3 class="font-semibold text-lg truncate">${job.title}</h3>
+                  <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm text-gray-500">
+                    <span><i class="fas fa-map-marker-alt mr-1 text-[var(--accent)]"></i>${job.location}</span>
+                    <span><i class="fas fa-briefcase mr-1 text-[var(--accent)]"></i>${job.type}</span>
+                    <span><i class="fas fa-currency-rupee mr-1 text-[var(--accent)]"></i>${job.salary}</span>
+                    <span><i class="far fa-clock mr-1"></i>${job.posted}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    ${job.tags.map(t => `<span class="chip text-xs">${t}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                  <button class="save-btn text-xl transition ${saved ? 'text-[var(--accent)]' : 'text-gray-300 hover:text-[var(--accent)]'}" data-job-id="${job.id}" aria-label="Save job">
+                    <i class="${saved ? 'fas' : 'far'} fa-bookmark"></i>
+                  </button>
+                  <button class="apply-btn text-xs font-semibold text-[var(--accent)] hover:underline" data-job-id="${job.id}">Apply</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderInternshipCard(internship) {
+            return `
+            <div class="job-card" data-intern-id="${internship.id}">
+              <div class="flex items-start gap-4">
+                <img src="${internship.logo}" alt="${internship.company}" class="company-logo" loading="lazy">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="text-sm text-gray-500">${internship.company}</span>
+                    <span class="badge badge-green">Internship</span>
+                  </div>
+                  <h3 class="font-semibold text-lg truncate">${internship.title}</h3>
+                  <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm text-gray-500">
+                    <span><i class="fas fa-map-marker-alt mr-1 text-[var(--accent)]"></i>${internship.location}</span>
+                    <span><i class="fas fa-clock mr-1 text-[var(--accent)]"></i>${internship.duration}</span>
+                    <span><i class="fas fa-currency-rupee mr-1 text-[var(--accent)]"></i>${internship.stipend}</span>
+                    <span><i class="far fa-clock mr-1"></i>${internship.posted}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    ${internship.tags.map(t => `<span class="chip text-xs">${t}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                  <button class="apply-intern-btn text-sm font-semibold text-[var(--accent)] hover:underline" data-intern-id="${internship.id}">Apply</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderTestimonialCard(t) {
+            const stars = Array.from({ length: t.rating }, () =>
+                '<i class="fas fa-star text-yellow-400 text-sm"></i>').join('');
+            return `
+            <div class="glass-card p-6 flex flex-col gap-4 min-w-[280px] md:min-w-[320px] flex-shrink-0">
+              <div class="flex items-center gap-3">
+                <img src="${t.avatar}" alt="${t.name}" class="w-12 h-12 rounded-full object-cover" loading="lazy">
+                <div>
+                  <p class="font-semibold text-sm">${t.name}</p>
+                  <p class="text-xs text-gray-500">${t.role}</p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">"${t.text}"</p>
+              <div class="flex gap-0.5">${stars}</div>
+            </div>
+          `;
+        }
+
+        function renderRoadmapCard(rm) {
+            return `
+            <div class="glass-card p-6">
+              <h3 class="font-semibold text-lg mb-3">${rm.title}</h3>
+              <div class="flex flex-col gap-2">
+                ${rm.steps.map((s, i) => `
+                  <div class="flex items-center gap-3 text-sm">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:${rm.color}">${i+1}</span>
+                    <span>${s}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="mt-4 text-sm font-medium text-[var(--accent)] hover:underline">View full roadmap →</button>
+            </div>
+          `;
+        }
+
+        // ============================================================
+        // PAGE RENDERERS
+        // ============================================================
+
+        function renderHomePage() {
+            const featuredJobs = JOBS.filter(j => j.featured);
+            const topInternships = INTERNSHIPS.slice(0, 3);
+            return `
+            <div class="page-enter">
+              <!-- Hero -->
+              <section class="hero-gradient relative overflow-hidden pt-20 pb-16 md:pt-32 md:pb-24 px-4">
+                <div class="max-w-content mx-auto text-center relative z-10">
+                  <div class="inline-flex items-center gap-2 chip mb-6 text-sm">
+                    <i class="fas fa-sparkles"></i> AI-Powered Career Platform
+                  </div>
+                  <h1 class="heading-xl text-balance max-w-4xl mx-auto">
+                    Your AI-Powered<br>
+                    <span class="gradient-text">Career Operating System</span>
+                  </h1>
+                  <p class="text-lg md:text-xl text-gray-500 dark:text-gray-300 mt-6 max-w-2xl mx-auto text-balance">
+                    Land your dream job with intelligent matching, ATS-optimized resumes,
+                    and premium opportunities from India's top companies.
+                  </p>
+                  <div class="flex flex-wrap justify-center gap-4 mt-10">
+                    <button class="btn-primary text-base px-8 py-4" onclick="navigate('jobs')">
+                      <i class="fas fa-search"></i> Find Jobs
+                    </button>
+                    <button class="btn-secondary text-base px-8 py-4" onclick="navigate('resume-builder')">
+                      <i class="fas fa-file-alt"></i> Build Resume
+                    </button>
+                  </div>
+                  <div class="mt-12 flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                    <span><i class="fas fa-check-circle text-green-500 mr-1.5"></i> 10,000+ Jobs</span>
+                    <span><i class="fas fa-check-circle text-green-500 mr-1.5"></i> 500+ Companies</span>
+                    <span><i class="fas fa-check-circle text-green-500 mr-1.5"></i> 95% ATS Accuracy</span>
+                    <span><i class="fas fa-check-circle text-green-500 mr-1.5"></i> Free Resume Builder</span>
+                  </div>
+                </div>
+                <!-- subtle glow -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-[var(--accent)]/5 blur-[120px] pointer-events-none"></div>
+              </section>
+
+              <!-- Featured Companies -->
+              <section class="section-padding py-16 md:py-20">
+                <div class="max-w-content mx-auto">
+                  <div class="flex items-center justify-between mb-8">
+                    <h2 class="heading-md">Featured Companies</h2>
+                    <button class="text-sm font-medium text-[var(--accent)] hover:underline" onclick="navigate('companies')">View all →</button>
+                  </div>
+                  <div class="flex flex-wrap gap-3">
+                    ${COMPANIES.slice(0, 12).map(c => `
+                      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-gray-100 dark:border-white/5 bg-white/50 dark:bg-white/5 cursor-pointer hover:border-[var(--accent)]/30 transition" onclick="navigate('companies')">
+                        <img src="${c.logo}" alt="${c.name}" class="w-6 h-6 rounded-full object-cover" loading="lazy">
+                        <span class="text-sm font-medium">${c.name}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- Trending Jobs -->
+              <section class="section-padding py-16 md:py-20 bg-gray-50/50 dark:bg-white/[0.02]">
+                <div class="max-w-content mx-auto">
+                  <div class="flex items-center justify-between mb-8">
+                    <h2 class="heading-md">🔥 Trending Jobs</h2>
+                    <button class="text-sm font-medium text-[var(--accent)] hover:underline" onclick="navigate('jobs')">View all →</button>
+                  </div>
+                  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${JOBS.slice(0, 6).map(j => renderJobCard(j)).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- Top Internships -->
+              <section class="section-padding py-16 md:py-20">
+                <div class="max-w-content mx-auto">
+                  <div class="flex items-center justify-between mb-8">
+                    <h2 class="heading-md">🚀 Top Internships</h2>
+                    <button class="text-sm font-medium text-[var(--accent)] hover:underline" onclick="navigate('internships')">View all →</button>
+                  </div>
+                  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${INTERNSHIPS.map(i => renderInternshipCard(i)).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- AI Resume Score Preview -->
+              <section class="section-padding py-16 md:py-20 bg-gray-50/50 dark:bg-white/[0.02]">
+                <div class="max-w-content mx-auto">
+                  <div class="bento-grid">
+                    <div class="bento-cell primary col-span-12 md:col-span-5 flex flex-col justify-center">
+                      <span class="chip chip-light mb-4 w-fit"><i class="fas fa-wand-magic-sparkles"></i> AI Powered</span>
+                      <h2 class="heading-lg text-white">Check your Resume ATS Score</h2>
+                      <p class="mt-3 opacity-80 text-balance">Get instant AI feedback on your resume. See how recruiters and bots perceive your profile.</p>
+                      <button class="mt-6 btn-primary bg-white text-[var(--primary)] hover:bg-white/90 w-fit" onclick="navigate('ats-checker')">
+                        <i class="fas fa-robot"></i> Check Score
+                      </button>
+                    </div>
+                    <div class="bento-cell dark col-span-12 md:col-span-4 flex flex-col items-center justify-center gap-3">
+                      <div class="progress-ring" style="--pct:78%">
+                        <div class="progress-ring-inner">78</div>
+                      </div>
+                      <p class="text-sm text-gray-400">Average ATS Score</p>
+                      <p class="text-2xl font-bold text-white">78/100</p>
+                    </div>
+                    <div class="bento-cell col-span-12 md:col-span-3 flex flex-col justify-center">
+                      <div class="text-3xl mb-2">📈</div>
+                      <h3 class="font-semibold">Improve by 22%</h3>
+                      <p class="text-sm text-gray-500 mt-1">Our AI suggests 5 key improvements to your resume.</p>
+                      <button class="mt-3 text-sm font-medium text-[var(--accent)] hover:underline" onclick="navigate('ats-checker')">Try now →</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Success Stories / Testimonials -->
+              <section class="section-padding py-16 md:py-20">
+                <div class="max-w-content mx-auto">
+                  <div class="text-center mb-12">
+                    <span class="chip mb-3"><i class="fas fa-star"></i> Success Stories</span>
+                    <h2 class="heading-lg">Trusted by thousands</h2>
+                    <p class="text-gray-500 mt-3 max-w-xl mx-auto">Real stories from professionals who accelerated their careers with Luxora AI.</p>
+                  </div>
+                  <div class="flex gap-5 overflow-x-auto pb-4 hide-scrollbar">
+                    ${TESTIMONIALS.map(t => renderTestimonialCard(t)).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- Career Roadmaps Preview -->
+              <section class="section-padding py-16 md:py-20 bg-gray-50/50 dark:bg-white/[0.02]">
+                <div class="max-w-content mx-auto">
+                  <div class="flex items-center justify-between mb-8">
+                    <h2 class="heading-md">🧭 Career Roadmaps</h2>
+                    <button class="text-sm font-medium text-[var(--accent)] hover:underline" onclick="navigate('roadmaps')">View all →</button>
+                  </div>
+                  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    ${ROADMAPS.map(rm => renderRoadmapCard(rm)).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- FAQ -->
+              <section class="section-padding py-16 md:py-20">
+                <div class="max-w-content mx-auto max-w-3xl">
+                  <div class="text-center mb-12">
+                    <span class="chip mb-3"><i class="fas fa-question-circle"></i> FAQ</span>
+                    <h2 class="heading-lg">Frequently Asked Questions</h2>
+                  </div>
+                  <div class="flex flex-col gap-4">
+                    ${FAQ_DATA.map((item, idx) => `
+                      <div class="glass-card p-5 cursor-pointer" onclick="this.classList.toggle('active')">
+                        <div class="flex items-center justify-between">
+                          <h3 class="font-medium">${item.q}</h3>
+                          <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-3 hidden">${item.a}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </section>
+
+              <!-- Newsletter -->
+              <section class="section-padding py-16 md:py-20 bg-[var(--accent)]/5 dark:bg-white/[0.02]">
+                <div class="max-w-content mx-auto text-center max-w-xl">
+                  <h2 class="heading-lg mb-3">Stay ahead in your career</h2>
+                  <p class="text-gray-500 mb-8">Get weekly AI-curated job matches, career tips, and industry insights.</p>
+                  <div class="flex gap-3 max-w-md mx-auto">
+                    <input type="email" placeholder="your@email.com" class="input-field flex-1">
+                    <button class="btn-primary whitespace-nowrap">Subscribe</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          `;
+        }
+
+        function renderJobsPage() {
+            const cats = ['All', ...CATEGORIES];
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="mb-8">
+                  <h1 class="heading-lg mb-2">Find your next role</h1>
+                  <p class="text-gray-500">Explore ${JOBS.length} live opportunities from top companies.</p>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="search-bar mb-6 max-w-2xl">
+                  <i class="fas fa-search text-gray-400"></i>
+                  <input type="text" id="job-search" placeholder="Search by title, skill, or company..." oninput="filterJobs()">
+                  <select id="job-category-filter" class="border-0 bg-transparent text-sm font-medium text-gray-500 outline-none" onchange="filterJobs()">
+                    ${cats.map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                  <select id="job-location-filter" class="border-0 bg-transparent text-sm font-medium text-gray-500 outline-none" onchange="filterJobs()">
+                    <option value="All">All Locations</option>
+                    ${LOCATIONS.map(l => `<option value="${l}">${l}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div class="flex gap-2 flex-wrap mb-6">
+                  <button class="tab-btn active" data-filter="all" onclick="setJobType('all')">All</button>
+                  <button class="tab-btn" data-filter="full-time" onclick="setJobType('full-time')">Full-time</button>
+                  <button class="tab-btn" data-filter="part-time" onclick="setJobType('part-time')">Part-time</button>
+                  <button class="tab-btn" data-filter="remote" onclick="setJobType('remote')">Remote</button>
+                </div>
+
+                <div id="jobs-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${JOBS.map(j => renderJobCard(j)).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function filterJobs() {
+            const q = (document.getElementById('job-search')?.value || '').toLowerCase();
+            const cat = document.getElementById('job-category-filter')?.value || 'All';
+            const loc = document.getElementById('job-location-filter')?.value || 'All';
+            const type = window._jobType || 'all';
+            const filtered = JOBS.filter(j => {
+                const matchQ = !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.tags
+                    .some(t => t.toLowerCase().includes(q));
+                const matchCat = cat === 'All' || j.category === cat;
+                const matchLoc = loc === 'All' || j.location === loc;
+                const matchType = type === 'all' || j.type.toLowerCase() === type;
+                return matchQ && matchCat && matchLoc && matchType;
+            });
+            const container = document.getElementById('jobs-container');
+            if (container) {
+                container.innerHTML = filtered.length ?
+                    filtered.map(j => renderJobCard(j)).join('') :
+                    '<div class="col-span-full text-center py-20 text-gray-400"><i class="fas fa-search text-4xl mb-4"></i><p>No jobs match your criteria.</p></div>';
+            }
+        }
+
+        function setJobType(type) {
+            window._jobType = type;
+            document.querySelectorAll('.tab-btn[data-filter]').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === type);
+            });
+            filterJobs();
+        }
+
+        function renderInternshipsPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="mb-8">
+                  <h1 class="heading-lg mb-2">🚀 Internships</h1>
+                  <p class="text-gray-500">Kickstart your career with premium internship opportunities.</p>
+                </div>
+                <div class="search-bar mb-8 max-w-xl">
+                  <i class="fas fa-search text-gray-400"></i>
+                  <input type="text" id="intern-search" placeholder="Search internships..." oninput="filterInternships()">
+                </div>
+                <div id="internships-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${INTERNSHIPS.map(i => renderInternshipCard(i)).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function filterInternships() {
+            const q = (document.getElementById('intern-search')?.value || '').toLowerCase();
+            const filtered = INTERNSHIPS.filter(i =>
+                i.title.toLowerCase().includes(q) || i.company.toLowerCase().includes(q) || i.tags.some(t => t
+                    .toLowerCase().includes(q))
+            );
+            const container = document.getElementById('internships-container');
+            if (container) {
+                container.innerHTML = filtered.length ?
+                    filtered.map(i => renderInternshipCard(i)).join('') :
+                    '<div class="col-span-full text-center py-20 text-gray-400"><i class="fas fa-search text-4xl mb-4"></i><p>No internships found.</p></div>';
+            }
+        }
+
+        function renderCompaniesPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="mb-8">
+                  <h1 class="heading-lg mb-2">🏢 Companies</h1>
+                  <p class="text-gray-500">Discover top companies hiring on Luxora AI.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  ${COMPANIES.map(c => `
+                    <div class="glass-card p-5 flex items-center gap-4 cursor-pointer hover:border-[var(--accent)]/30 transition">
+                      <img src="${c.logo}" alt="${c.name}" class="w-14 h-14 rounded-xl object-cover" loading="lazy">
+                      <div>
+                        <h3 class="font-semibold">${c.name}</h3>
+                        <p class="text-sm text-gray-500">${c.location} · ${c.jobs} open jobs</p>
+                        <span class="chip text-xs mt-1">${c.industry}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderRoadmapsPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="text-center mb-12">
+                  <span class="chip mb-3"><i class="fas fa-map-signs"></i> Career Roadmaps</span>
+                  <h1 class="heading-lg">Your personalized career path</h1>
+                  <p class="text-gray-500 mt-3 max-w-xl mx-auto">Follow proven step-by-step roadmaps curated by industry experts and AI.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  ${ROADMAPS.map(rm => renderRoadmapCard(rm)).join('')}
+                </div>
+                <div class="mt-16">
+                  <h2 class="heading-md mb-6 text-center">📊 Skill Analytics</h2>
+                  <div class="bento-grid">
+                    <div class="bento-cell col-span-12 md:col-span-6">
+                      <h3 class="font-semibold mb-4">Most In-Demand Skills</h3>
+                      <div class="flex flex-col gap-3">
+                        ${['React', 'Python', 'TypeScript', 'AWS', 'Docker', 'SQL'].map((s, i) => `
+                          <div class="flex items-center gap-3">
+                            <span class="text-sm font-medium w-28">${s}</span>
+                            <div class="flex-1 h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+                              <div class="h-full rounded-full bg-[var(--accent)]" style="width:${85 - i * 8}%"></div>
+                            </div>
+                            <span class="text-sm text-gray-500">${85 - i * 8}%</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div class="bento-cell col-span-12 md:col-span-6">
+                      <h3 class="font-semibold mb-4">Hiring Trends by Role</h3>
+                      <div class="flex flex-col gap-3">
+                        ${[
+                          { label: 'Frontend', pct: 92 },
+                          { label: 'Backend', pct: 88 },
+                          { label: 'AI/ML', pct: 95 },
+                          { label: 'Data Science', pct: 82 },
+                          { label: 'DevOps', pct: 78 },
+                          { label: 'Product', pct: 70 },
+                        ].map(r => `
+                          <div class="flex items-center gap-3">
+                            <span class="text-sm font-medium w-28">${r.label}</span>
+                            <div class="flex-1 h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+                              <div class="h-full rounded-full bg-green-500" style="width:${r.pct}%"></div>
+                            </div>
+                            <span class="text-sm text-gray-500">${r.pct}%</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderAboutPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-3xl">
+                <div class="text-center mb-12">
+                  <span class="chip mb-3"><i class="fas fa-info-circle"></i> About</span>
+                  <h1 class="heading-lg">About Luxora AI</h1>
+                </div>
+                <div class="prose prose-gray dark:prose-invert max-w-none">
+                  <p class="text-lg text-gray-500 leading-relaxed">Luxora AI is on a mission to build the world's most intelligent career operating system. We combine cutting-edge AI with premium design to help professionals land their dream jobs and companies find exceptional talent.</p>
+                  <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <div class="text-center p-6 glass-card">
+                      <div class="text-3xl mb-3">🎯</div>
+                      <h3 class="font-semibold">10K+ Jobs</h3>
+                      <p class="text-sm text-gray-500">Curated opportunities from top companies</p>
+                    </div>
+                    <div class="text-center p-6 glass-card">
+                      <div class="text-3xl mb-3">🤖</div>
+                      <h3 class="font-semibold">AI-Powered</h3>
+                      <p class="text-sm text-gray-500">Smart matching and resume optimization</p>
+                    </div>
+                    <div class="text-center p-6 glass-card">
+                      <div class="text-3xl mb-3">🌟</div>
+                      <h3 class="font-semibold">95% Satisfaction</h3>
+                      <p class="text-sm text-gray-500">From thousands of successful placements</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderContactPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-xl">
+                <div class="text-center mb-12">
+                  <span class="chip mb-3"><i class="fas fa-envelope"></i> Contact</span>
+                  <h1 class="heading-lg">Get in touch</h1>
+                  <p class="text-gray-500 mt-3">Have a question or want to partner with us? We'd love to hear from you.</p>
+                </div>
+                <form class="flex flex-col gap-5" onsubmit="event.preventDefault(); showToast('Message sent! We will get back to you soon.');">
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Your name" class="input-field" required>
+                    <input type="email" placeholder="Your email" class="input-field" required>
+                  </div>
+                  <input type="text" placeholder="Subject" class="input-field">
+                  <textarea rows="5" placeholder="Your message..." class="input-field" required></textarea>
+                  <button type="submit" class="btn-primary w-full justify-center"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderFaqPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-3xl">
+                <div class="text-center mb-12">
+                  <span class="chip mb-3"><i class="fas fa-question-circle"></i> FAQ</span>
+                  <h1 class="heading-lg">Frequently Asked Questions</h1>
+                </div>
+                <div class="flex flex-col gap-4">
+                  ${FAQ_DATA.map((item, idx) => `
+                    <div class="glass-card p-5 cursor-pointer" onclick="this.classList.toggle('active')">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-medium">${item.q}</h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                      </div>
+                      <p class="text-sm text-gray-500 mt-3 hidden">${item.a}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderPrivacyPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-3xl">
+                <div class="mb-8">
+                  <span class="chip mb-3"><i class="fas fa-shield-alt"></i> Privacy</span>
+                  <h1 class="heading-lg">Privacy Policy</h1>
+                  <p class="text-gray-500 mt-2">Last updated: March 2025</p>
+                </div>
+                <div class="prose prose-gray dark:prose-invert max-w-none text-sm leading-relaxed space-y-4">
+                  <p>Luxora AI ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.</p>
+                  <h3 class="font-semibold text-base mt-6">1. Information We Collect</h3>
+                  <p>We collect personal information you provide directly, such as your name, email address, resume data, and job preferences. We also automatically collect usage data including page views, interactions, and device information.</p>
+                  <h3 class="font-semibold text-base mt-6">2. How We Use Your Information</h3>
+                  <p>We use your information to match you with relevant job opportunities, improve our AI algorithms, personalize your experience, and communicate with you about our services.</p>
+                  <h3 class="font-semibold text-base mt-6">3. Data Security</h3>
+                  <p>We implement industry-standard security measures including encryption, access controls, and regular audits to protect your data.</p>
+                  <h3 class="font-semibold text-base mt-6">4. Your Rights</h3>
+                  <p>You have the right to access, correct, or delete your personal data at any time through your account settings.</p>
+                  <p>For questions about this policy, contact us at privacy@luxora.ai.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderSignupPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16 min-h-[80vh] flex items-center">
+              <div class="max-w-content mx-auto max-w-md w-full">
+                <div class="text-center mb-8">
+                  <h1 class="heading-lg">Create your account</h1>
+                  <p class="text-gray-500 mt-2">Join Luxora AI and accelerate your career.</p>
+                </div>
+                <form class="flex flex-col gap-4" onsubmit="return handleSignup(event)">
+                  <div class="grid md:grid-cols-2 gap-3">
+                    <input type="text" placeholder="First name" class="input-field" required>
+                    <input type="text" placeholder="Last name" class="input-field" required>
+                  </div>
+                  <input type="email" placeholder="Email address" class="input-field" required>
+                  <input type="password" placeholder="Create password (min. 8 chars)" class="input-field" minlength="8" required>
+                  <div class="flex gap-3">
+                    <label class="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
+                      <input type="radio" name="role" value="candidate" checked> Candidate
+                    </label>
+                    <label class="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
+                      <input type="radio" name="role" value="recruiter"> Recruiter
+                    </label>
+                  </div>
+                  <button type="submit" class="btn-primary w-full justify-center"><i class="fas fa-user-plus"></i> Create Account</button>
+                  <p class="text-sm text-center text-gray-500">
+                    Already have an account? <a href="#" onclick="navigate('login'); return false;" class="text-[var(--accent)] font-medium hover:underline">Sign in</a>
+                  </p>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const form = e.target;
+            const firstName = form.querySelector('input[placeholder="First name"]').value.trim();
+            const email = form.querySelector('input[type="email"]').value.trim();
+            const role = form.querySelector('input[name="role"]:checked')?.value || 'candidate';
+            if (!firstName || !email) { showToast('Please fill in all fields', 'error'); return false; }
+            const user = {
+                id: 'u_' + Date.now(),
+                name: firstName,
+                email: email,
+                role: role,
+                avatar: 'https://picsum.photos/100?random=500'
+            };
+            localStorage.setItem('luxora_user', JSON.stringify(user));
+            currentUser = user;
+            updateAuthUI();
+            showToast('Welcome to Luxora AI, ' + user.name + '!');
+            navigate('home');
+            return false;
+        }
+
+        function renderLoginPage() {
+            return `
+            <div class="page-enter section-padding py-12 md:py-16 min-h-[80vh] flex items-center">
+              <div class="max-w-content mx-auto max-w-md w-full">
+                <div class="text-center mb-8">
+                  <h1 class="heading-lg">Welcome back</h1>
+                  <p class="text-gray-500 mt-2">Sign in to continue your journey.</p>
+                </div>
+                <form class="flex flex-col gap-4" onsubmit="return handleLogin(event)">
+                  <input type="email" placeholder="Email address" class="input-field" required>
+                  <input type="password" placeholder="Password" class="input-field" required>
+                  <button type="submit" class="btn-primary w-full justify-center"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                  <p class="text-sm text-center text-gray-500">
+                    Don't have an account? <a href="#" onclick="navigate('signup'); return false;" class="text-[var(--accent)] font-medium hover:underline">Sign up</a>
+                  </p>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+
+        // ============================================================
+        // DASHBOARD PAGES
+        // ============================================================
+
+        function renderCandidateDashboard() {
+            if (!requireAuth()) return '';
+            const appCount = applications.length;
+            const savedCount = savedJobs.length;
+            const resumeCount = resumes.length;
+            const atsScore = resumes.length > 0 ? 78 : 0;
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                  <div>
+                    <h1 class="heading-lg">👋 Hey, ${currentUser?.name || 'Candidate'}</h1>
+                    <p class="text-gray-500">Here's your career overview.</p>
+                  </div>
+                  <button class="btn-secondary text-sm py-2 px-5" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid mb-10">
+                  <div class="stat-card"><div class="text-2xl font-bold">${appCount}</div><div class="text-sm text-gray-500">Applications</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">${savedCount}</div><div class="text-sm text-gray-500">Saved Jobs</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">${resumeCount}</div><div class="text-sm text-gray-500">Resumes</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">${atsScore}</div><div class="text-sm text-gray-500">ATS Score</div></div>
+                </div>
+
+                <div class="bento-grid">
+                  <!-- Quick Actions -->
+                  <div class="bento-cell col-span-12 md:col-span-4">
+                    <h3 class="font-semibold mb-4">⚡ Quick Actions</h3>
+                    <div class="flex flex-col gap-3">
+                      <button class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition" onclick="navigate('jobs')">
+                        <span class="w-10 h-10 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)]"><i class="fas fa-search"></i></span>
+                        <span class="font-medium text-sm">Browse Jobs</span>
+                      </button>
+                      <button class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition" onclick="navigate('resume-builder')">
+                        <span class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600"><i class="fas fa-file-alt"></i></span>
+                        <span class="font-medium text-sm">Build Resume</span>
+                      </button>
+                      <button class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition" onclick="navigate('ats-checker')">
+                        <span class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 flex items-center justify-center text-purple-600"><i class="fas fa-robot"></i></span>
+                        <span class="font-medium text-sm">ATS Check</span>
+                      </button>
+                      <button class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition" onclick="navigate('saved-jobs')">
+                        <span class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/20 flex items-center justify-center text-yellow-600"><i class="fas fa-bookmark"></i></span>
+                        <span class="font-medium text-sm">Saved Jobs</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Recent Activity -->
+                  <div class="bento-cell col-span-12 md:col-span-5">
+                    <h3 class="font-semibold mb-4">📋 Recent Activity</h3>
+                    <div class="flex flex-col gap-3">
+                      ${applications.length > 0 ? applications.slice(-3).map(a => `
+                        <div class="flex items-center gap-3 text-sm">
+                          <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                          <span>Applied to <strong>${a.jobTitle || 'a position'}</strong> at ${a.company || 'a company'}</span>
+                          <span class="text-gray-400 ml-auto">${a.date || 'recent'}</span>
+                        </div>
+                      `).join('') : `
+                        <div class="text-sm text-gray-400 py-4 text-center">No activity yet. Start applying to jobs!</div>
+                      `}
+                    </div>
+                  </div>
+
+                  <!-- AI Recommendation -->
+                  <div class="bento-cell primary col-span-12 md:col-span-3">
+                    <h3 class="font-semibold text-white mb-2">🤖 AI Recommendation</h3>
+                    <p class="text-sm opacity-80">Based on your profile, we recommend:</p>
+                    <div class="mt-3 flex flex-col gap-2">
+                      <span class="chip chip-light text-xs w-fit">Frontend roles</span>
+                      <span class="chip chip-light text-xs w-fit">React & TypeScript</span>
+                      <span class="chip chip-light text-xs w-fit">Bengaluru locations</span>
+                    </div>
+                    <button class="mt-4 text-sm font-medium text-white/80 hover:text-white underline underline-offset-2" onclick="navigate('jobs')">View matches →</button>
+                  </div>
+                </div>
+
+                <!-- Activity Timeline -->
+                <div class="mt-10 glass-card p-6">
+                  <h3 class="font-semibold mb-4">📈 Application Timeline</h3>
+                  <div class="flex flex-col">
+                    <div class="timeline-item"><p class="text-sm"><strong>Applied</strong> — Senior Frontend Engineer at Google</p><span class="text-xs text-gray-400">2 days ago</span></div>
+                    <div class="timeline-item"><p class="text-sm"><strong>Applied</strong> — Backend Developer at Amazon</p><span class="text-xs text-gray-400">1 week ago</span></div>
+                    <div class="timeline-item"><p class="text-sm"><strong>Saved</strong> — AI/ML Engineer at Microsoft</p><span class="text-xs text-gray-400">1 week ago</span></div>
+                    <div class="timeline-item"><p class="text-sm"><strong>Resume built</strong> — Modern Template</p><span class="text-xs text-gray-400">2 weeks ago</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderRecruiterDashboard() {
+            if (!requireAuth()) return '';
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                  <div>
+                    <h1 class="heading-lg">🏢 Recruiter Dashboard</h1>
+                    <p class="text-gray-500">Manage your job listings and applicants.</p>
+                  </div>
+                  <button class="btn-secondary text-sm py-2 px-5" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+
+                <div class="stats-grid mb-10">
+                  <div class="stat-card"><div class="text-2xl font-bold">12</div><div class="text-sm text-gray-500">Active Jobs</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">48</div><div class="text-sm text-gray-500">Total Applicants</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">6</div><div class="text-sm text-gray-500">Interviews Scheduled</div></div>
+                  <div class="stat-card"><div class="text-2xl font-bold">92%</div><div class="text-sm text-gray-500">Match Rate</div></div>
+                </div>
+
+                <div class="bento-grid">
+                  <div class="bento-cell col-span-12 md:col-span-6">
+                    <h3 class="font-semibold mb-4">📌 Your Job Listings</h3>
+                    <div class="flex flex-col gap-3">
+                      ${['Senior Frontend at Google', 'Backend Dev at Amazon', 'Data Scientist at Microsoft'].map((t, i) => `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5">
+                          <span class="text-sm font-medium">${t}</span>
+                          <span class="text-xs text-gray-400">${12 - i * 3} applicants</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <button class="mt-4 btn-primary text-sm py-2 px-5"><i class="fas fa-plus"></i> Post New Job</button>
+                  </div>
+                  <div class="bento-cell col-span-12 md:col-span-6">
+                    <h3 class="font-semibold mb-4">📊 Analytics Overview</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="p-4 rounded-xl bg-gray-50 dark:bg-white/5 text-center">
+                        <div class="text-2xl font-bold">+24%</div>
+                        <div class="text-xs text-gray-500">Applications this week</div>
+                      </div>
+                      <div class="p-4 rounded-xl bg-gray-50 dark:bg-white/5 text-center">
+                        <div class="text-2xl font-bold">3.2d</div>
+                        <div class="text-xs text-gray-500">Avg. time to hire</div>
+                      </div>
+                      <div class="p-4 rounded-xl bg-gray-50 dark:bg-white/5 text-center">
+                        <div class="text-2xl font-bold">87%</div>
+                        <div class="text-xs text-gray-500">Offer acceptance rate</div>
+                      </div>
+                      <div class="p-4 rounded-xl bg-gray-50 dark:bg-white/5 text-center">
+                        <div class="text-2xl font-bold">156</div>
+                        <div class="text-xs text-gray-500">Profile views</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderSavedJobsPage() {
+            if (!requireAuth()) return '';
+            const saved = JOBS.filter(j => savedJobs.includes(j.id));
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <h1 class="heading-lg mb-2">🔖 Saved Jobs</h1>
+                <p class="text-gray-500 mb-8">${saved.length} job${saved.length !== 1 ? 's' : ''} saved for later.</p>
+                ${saved.length > 0 ? `
+                  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${saved.map(j => renderJobCard(j, true)).join('')}
+                  </div>
+                ` : `
+                  <div class="text-center py-20 text-gray-400">
+                    <i class="far fa-bookmark text-5xl mb-4"></i>
+                    <p>No saved jobs yet. Browse jobs and save the ones you like!</p>
+                    <button class="mt-4 btn-primary" onclick="navigate('jobs')">Browse Jobs</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }
+
+        function renderApplicationsPage() {
+            if (!requireAuth()) return '';
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <h1 class="heading-lg mb-2">📄 My Applications</h1>
+                <p class="text-gray-500 mb-8">${applications.length} application${applications.length !== 1 ? 's' : ''} submitted.</p>
+                ${applications.length > 0 ? `
+                  <div class="flex flex-col gap-4">
+                    ${applications.map(a => `
+                      <div class="glass-card p-5 flex items-center justify-between">
+                        <div>
+                          <h3 class="font-semibold">${a.jobTitle || 'Job'}</h3>
+                          <p class="text-sm text-gray-500">${a.company || 'Company'} · ${a.date || 'Recently'}</p>
+                        </div>
+                        <span class="chip text-xs">Applied</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="text-center py-20 text-gray-400">
+                    <i class="fas fa-file-export text-5xl mb-4"></i>
+                    <p>No applications yet. Start applying to jobs!</p>
+                    <button class="mt-4 btn-primary" onclick="navigate('jobs')">Browse Jobs</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }
+
+        function renderProfilePage() {
+            if (!requireAuth()) return '';
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-2xl">
+                <h1 class="heading-lg mb-8">👤 My Profile</h1>
+                <div class="glass-card p-8">
+                  <div class="flex items-center gap-5 mb-8">
+                    <img src="${currentUser?.avatar || 'https://picsum.photos/100?random=500'}" alt="Avatar" class="w-20 h-20 rounded-full object-cover">
+                    <div>
+                      <h2 class="text-xl font-bold">${currentUser?.name || 'User'}</h2>
+                      <p class="text-sm text-gray-500">${currentUser?.email || ''}</p>
+                      <span class="chip text-xs mt-1 capitalize">${currentUser?.role || 'candidate'}</span>
+                    </div>
+                  </div>
+                  <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); showToast('Profile updated!');">
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-sm font-medium mb-1">First Name</label>
+                        <input type="text" class="input-field" value="${currentUser?.name || ''}">
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" class="input-field" value="${currentUser?.email || ''}">
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-1">Bio</label>
+                      <textarea class="input-field" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-1">Skills</label>
+                      <input type="text" class="input-field" placeholder="React, Python, AWS, ...">
+                    </div>
+                    <button type="submit" class="btn-primary w-fit"><i class="fas fa-save"></i> Save Changes</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // ============================================================
+        // RESUME BUILDER — FULL IMPLEMENTATION
+        // ============================================================
+
+        // Resume builder state — persisted to localStorage so nothing is ever lost
+        let rbState = null;
+        const RB_STORAGE_KEY = 'luxora_resume_data';
+        const RB_TEMPLATES = ['Modern', 'Professional', 'Minimal', 'Creative', 'ATS Optimized'];
+
+        function rbDefaultState() {
+            return {
+                template: 'Modern',
+                name: currentUser?.name || '',
+                email: currentUser?.email || '',
+                phone: '',
+                location: '',
+                linkedin: '',
+                summary: '',
+                education: [{ degree: '', institution: '', year: '', gpa: '' }],
+                experience: [{ title: '', company: '', duration: '', description: '' }],
+                skills: '',
+                projects: [{ name: '', stack: '', description: '' }],
+                certifications: ''
+            };
+        }
+
+        function rbLoadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(RB_STORAGE_KEY));
+                if (saved) {
+                    const def = rbDefaultState();
+                    return Object.assign(def, saved);
+                }
+            } catch (e) {}
+            return rbDefaultState();
+        }
+
+        function rbSaveToStorage(silent) {
+            localStorage.setItem(RB_STORAGE_KEY, JSON.stringify(rbState));
+            if (!silent) showToast('Resume saved!');
+        }
+
+        function renderResumeBuilder() {
+            if (!requireAuth()) return '';
+            if (!rbState) rbState = rbLoadState();
+            const s = rbState;
+
+            const eduRows = s.education.map((ed, i) => `
+                <div class="grid md:grid-cols-2 gap-3 items-start rb-row" data-idx="${i}">
+                  <input type="text" placeholder="Degree" class="input-field" data-rb="education.${i}.degree" value="${rbEsc(ed.degree)}">
+                  <input type="text" placeholder="Institution" class="input-field" data-rb="education.${i}.institution" value="${rbEsc(ed.institution)}">
+                  <input type="text" placeholder="Year" class="input-field" data-rb="education.${i}.year" value="${rbEsc(ed.year)}">
+                  <div class="flex gap-2">
+                    <input type="text" placeholder="GPA" class="input-field" data-rb="education.${i}.gpa" value="${rbEsc(ed.gpa)}">
+                    ${s.education.length > 1 ? `<button type="button" class="btn-secondary px-3" title="Remove" onclick="rbRemoveItem('education', ${i})"><i class="fas fa-trash"></i></button>` : ''}
+                  </div>
+                </div>`).join('');
+
+            const expRows = s.experience.map((ex, i) => `
+                <div class="flex flex-col gap-3 rb-row" data-idx="${i}">
+                  <div class="grid md:grid-cols-2 gap-3">
+                    <input type="text" placeholder="Job Title" class="input-field" data-rb="experience.${i}.title" value="${rbEsc(ex.title)}">
+                    <input type="text" placeholder="Company" class="input-field" data-rb="experience.${i}.company" value="${rbEsc(ex.company)}">
+                  </div>
+                  <input type="text" placeholder="Duration (e.g. 2022 — Present)" class="input-field" data-rb="experience.${i}.duration" value="${rbEsc(ex.duration)}">
+                  <div class="flex gap-2">
+                    <textarea rows="2" placeholder="Describe your role and achievements..." class="input-field flex-1" data-rb="experience.${i}.description">${rbEsc(ex.description)}</textarea>
+                    ${s.experience.length > 1 ? `<button type="button" class="btn-secondary px-3 h-fit" title="Remove" onclick="rbRemoveItem('experience', ${i})"><i class="fas fa-trash"></i></button>` : ''}
+                  </div>
+                </div>`).join('');
+
+            const projRows = s.projects.map((p, i) => `
+                <div class="flex flex-col gap-3 rb-row" data-idx="${i}">
+                  <div class="grid md:grid-cols-2 gap-3">
+                    <input type="text" placeholder="Project name" class="input-field" data-rb="projects.${i}.name" value="${rbEsc(p.name)}">
+                    <input type="text" placeholder="Tech stack" class="input-field" data-rb="projects.${i}.stack" value="${rbEsc(p.stack)}">
+                  </div>
+                  <div class="flex gap-2">
+                    <textarea rows="2" placeholder="Project description..." class="input-field flex-1" data-rb="projects.${i}.description">${rbEsc(p.description)}</textarea>
+                    ${s.projects.length > 1 ? `<button type="button" class="btn-secondary px-3 h-fit" title="Remove" onclick="rbRemoveItem('projects', ${i})"><i class="fas fa-trash"></i></button>` : ''}
+                  </div>
+                </div>`).join('');
+
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto">
+                <div class="flex items-center justify-between mb-2 flex-wrap gap-3">
+                  <div>
+                    <h1 class="heading-lg">📝 Resume Builder</h1>
+                    <p class="text-gray-500">Create a professional, ATS-friendly resume in minutes.</p>
+                  </div>
+                  <button class="btn-primary text-sm py-2 px-5" onclick="rbExportPDF()"><i class="fas fa-download"></i> Export PDF</button>
+                </div>
+                <p class="text-xs text-gray-400 mb-6">Resume Builder — created and developed by <span class="font-semibold" style="color:var(--accent)">Kavy Soni</span></p>
+
+                <div class="bento-grid" id="resume-builder-root">
+                  <!-- Template Selection -->
+                  <div class="bento-cell col-span-12 md:col-span-3">
+                    <h3 class="font-semibold mb-4">🎨 Templates</h3>
+                    <div class="flex flex-col gap-3">
+                      ${RB_TEMPLATES.map((t) => `
+                        <div class="resume-template ${s.template === t ? 'active' : ''}" data-template="${t}" onclick="rbSelectTemplate('${t}')">
+                          <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)]"><i class="fas fa-file"></i></div>
+                            <span class="font-medium text-sm">${t}</span>
+                            ${t === 'ATS Optimized' ? '<span class="badge badge-green text-xs">ATS</span>' : ''}
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <button class="mt-4 btn-secondary text-sm py-2 px-4 w-full" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                  </div>
+
+                  <!-- Resume Form -->
+                  <div class="bento-cell col-span-12 md:col-span-6">
+                    <h3 class="font-semibold mb-4">✏️ Your Information</h3>
+                    <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); rbSaveResume();">
+                      <div class="grid md:grid-cols-2 gap-3">
+                        <input type="text" placeholder="Full Name" class="input-field" data-rb="name" value="${rbEsc(s.name)}">
+                        <input type="email" placeholder="Email" class="input-field" data-rb="email" value="${rbEsc(s.email)}">
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-3">
+                        <input type="text" placeholder="Phone" class="input-field" data-rb="phone" value="${rbEsc(s.phone)}">
+                        <input type="text" placeholder="Location" class="input-field" data-rb="location" value="${rbEsc(s.location)}">
+                      </div>
+                      <input type="text" placeholder="LinkedIn URL" class="input-field" data-rb="linkedin" value="${rbEsc(s.linkedin)}">
+                      <textarea rows="2" placeholder="Professional summary..." class="input-field" data-rb="summary">${rbEsc(s.summary)}</textarea>
+
+                      <hr class="dark:border-white/5">
+                      <div class="flex items-center justify-between">
+                        <h4 class="font-semibold text-sm">🎓 Education</h4>
+                        <button type="button" class="text-xs font-medium text-[var(--accent)] hover:underline" onclick="rbAddItem('education')"><i class="fas fa-plus"></i> Add</button>
+                      </div>
+                      <div id="rb-education-list" class="flex flex-col gap-3">${eduRows}</div>
+
+                      <hr class="dark:border-white/5">
+                      <div class="flex items-center justify-between">
+                        <h4 class="font-semibold text-sm">💼 Experience</h4>
+                        <button type="button" class="text-xs font-medium text-[var(--accent)] hover:underline" onclick="rbAddItem('experience')"><i class="fas fa-plus"></i> Add</button>
+                      </div>
+                      <div id="rb-experience-list" class="flex flex-col gap-4">${expRows}</div>
+
+                      <hr class="dark:border-white/5">
+                      <h4 class="font-semibold text-sm">🛠️ Skills</h4>
+                      <input type="text" placeholder="React, TypeScript, Python, AWS, ..." class="input-field" data-rb="skills" value="${rbEsc(s.skills)}">
+
+                      <hr class="dark:border-white/5">
+                      <div class="flex items-center justify-between">
+                        <h4 class="font-semibold text-sm">📁 Projects</h4>
+                        <button type="button" class="text-xs font-medium text-[var(--accent)] hover:underline" onclick="rbAddItem('projects')"><i class="fas fa-plus"></i> Add</button>
+                      </div>
+                      <div id="rb-projects-list" class="flex flex-col gap-4">${projRows}</div>
+
+                      <hr class="dark:border-white/5">
+                      <h4 class="font-semibold text-sm">🏆 Certifications & Achievements</h4>
+                      <input type="text" placeholder="Certification name, comma separated" class="input-field" data-rb="certifications" value="${rbEsc(s.certifications)}">
+
+                      <div class="flex gap-3 mt-2 flex-wrap">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Resume</button>
+                        <button type="button" class="btn-secondary" onclick="rbExportPDF()"><i class="fas fa-download"></i> Download PDF</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- Live Preview -->
+                  <div class="bento-cell col-span-12 md:col-span-3">
+                    <h3 class="font-semibold mb-4">👁️ Live Preview</h3>
+                    <div id="rb-preview" class="border border-gray-200 dark:border-white/10 rounded-xl p-5 bg-white dark:bg-[#0a0a0f] text-sm min-h-[300px]">
+                      ${rbRenderPreviewInner(s)}
+                    </div>
+                    <button class="mt-3 text-sm font-medium text-[var(--accent)] hover:underline" onclick="rbExportPDF()"><i class="fas fa-download"></i> Download PDF</button>
+                    <p class="text-[11px] text-gray-400 mt-4 text-center">Created and developed by Kavy Soni</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function rbEsc(str) {
+            return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function rbRenderPreviewInner(s) {
+            const skills = (s.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+            const certs = (s.certifications || '').split(',').map(x => x.trim()).filter(Boolean);
+            return `
+              <div class="text-center mb-4">
+                <div class="font-bold text-lg">${rbEsc(s.name) || 'Your Name'}</div>
+                <div class="text-gray-400 text-xs">${rbEsc(s.email) || 'email@example.com'}${s.phone ? ' · ' + rbEsc(s.phone) : ''}</div>
+                <div class="text-gray-400 text-xs">${rbEsc(s.location) || ''}</div>
+                ${s.linkedin ? `<div class="text-gray-400 text-xs">${rbEsc(s.linkedin)}</div>` : ''}
+              </div>
+              <hr class="mb-3 dark:border-white/5">
+              ${s.summary ? `
+              <div class="mb-3">
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Summary</div>
+                <p class="text-gray-600 dark:text-gray-400 text-xs">${rbEsc(s.summary)}</p>
+              </div>` : ''}
+              ${s.education.some(e => e.degree || e.institution) ? `
+              <div class="mb-3">
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Education</div>
+                ${s.education.map(e => (e.degree || e.institution) ? `
+                  <p class="text-xs font-medium">${rbEsc(e.degree)}${e.degree && e.institution ? ' · ' : ''}${rbEsc(e.institution)}</p>
+                  <p class="text-gray-500 text-xs mb-1">${rbEsc(e.year)}${e.year && e.gpa ? ' · GPA ' : ''}${rbEsc(e.gpa)}</p>` : '').join('')}
+              </div>` : ''}
+              ${s.experience.some(e => e.title || e.company) ? `
+              <div class="mb-3">
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Experience</div>
+                ${s.experience.map(e => (e.title || e.company) ? `
+                  <p class="text-xs font-medium">${rbEsc(e.title)}${e.title && e.company ? ' · ' : ''}${rbEsc(e.company)}</p>
+                  <p class="text-gray-500 text-xs mb-1">${rbEsc(e.duration)}</p>` : '').join('')}
+              </div>` : ''}
+              ${s.projects.some(p => p.name) ? `
+              <div class="mb-3">
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Projects</div>
+                ${s.projects.map(p => p.name ? `<p class="text-xs font-medium">${rbEsc(p.name)}${p.stack ? ' · ' + rbEsc(p.stack) : ''}</p>` : '').join('')}
+              </div>` : ''}
+              ${skills.length ? `
+              <div class="mb-3">
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Skills</div>
+                <div class="flex flex-wrap gap-1">
+                  ${skills.map(sk => `<span class="chip text-[10px]">${rbEsc(sk)}</span>`).join('')}
+                </div>
+              </div>` : ''}
+              ${certs.length ? `
+              <div>
+                <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 mb-1">Certifications</div>
+                <p class="text-gray-600 dark:text-gray-400 text-xs">${certs.map(rbEsc).join(', ')}</p>
+              </div>` : ''}
+            `;
+        }
+
+        function rbUpdatePreview() {
+            const preview = document.getElementById('rb-preview');
+            if (preview) preview.innerHTML = rbRenderPreviewInner(rbState);
+        }
+
+        function rbSetDeep(path, value) {
+            const parts = path.split('.');
+            let obj = rbState;
+            for (let i = 0; i < parts.length - 1; i++) {
+                const key = isNaN(parts[i]) ? parts[i] : Number(parts[i]);
+                obj = obj[key];
+            }
+            const lastKey = isNaN(parts[parts.length - 1]) ? parts[parts.length - 1] : Number(parts[parts.length - 1]);
+            obj[lastKey] = value;
+        }
+
+        function rbHandleInput(e) {
+            const target = e.target.closest('[data-rb]');
+            if (!target || !document.getElementById('resume-builder-root')?.contains(target)) return;
+            rbSetDeep(target.dataset.rb, target.value);
+            rbUpdatePreview();
+            rbSaveToStorage(true);
+        }
+        document.addEventListener('input', rbHandleInput);
+
+        function rbAddItem(section) {
+            if (!rbState) return;
+            const blanks = {
+                education: { degree: '', institution: '', year: '', gpa: '' },
+                experience: { title: '', company: '', duration: '', description: '' },
+                projects: { name: '', stack: '', description: '' }
+            };
+            rbState[section].push(blanks[section]);
+            rbSaveToStorage(true);
+            renderPage('resume-builder');
+        }
+
+        function rbRemoveItem(section, idx) {
+            if (!rbState) return;
+            rbState[section].splice(idx, 1);
+            if (rbState[section].length === 0) {
+                const blanks = {
+                    education: { degree: '', institution: '', year: '', gpa: '' },
+                    experience: { title: '', company: '', duration: '', description: '' },
+                    projects: { name: '', stack: '', description: '' }
+                };
+                rbState[section].push(blanks[section]);
+            }
+            rbSaveToStorage(true);
+            renderPage('resume-builder');
+        }
+
+        function rbSelectTemplate(t) {
+            if (!rbState) return;
+            rbState.template = t;
+            document.querySelectorAll('.resume-template').forEach(el => el.classList.toggle('active', el.dataset.template === t));
+            rbSaveToStorage(true);
+        }
+
+        function rbSaveResume() {
+            if (!rbState) return;
+            rbSaveToStorage();
+            // Also keep a record in the resumes list for the dashboard
+            const existingIdx = resumes.findIndex(r => r.id === 'primary');
+            const record = { id: 'primary', name: rbState.name || 'My Resume', template: rbState.template, updated: new Date().toLocaleDateString() };
+            if (existingIdx > -1) resumes[existingIdx] = record; else resumes.push(record);
+            localStorage.setItem('luxora_resumes', JSON.stringify(resumes));
+        }
+
+        function rbExportPDF() {
+            if (!rbState) return;
+            rbSaveResume();
+            const s = rbState;
+            if (typeof window.jspdf === 'undefined') {
+                showToast('PDF library failed to load. Check your connection.', 'error');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const margin = 48;
+            const maxWidth = pageWidth - margin * 2;
+            let y = 60;
+
+            const addSpace = (n) => { y += n; };
+            const checkPageBreak = (needed) => {
+                if (y + needed > doc.internal.pageSize.getHeight() - 40) {
+                    doc.addPage();
+                    y = 60;
+                }
+            };
+            const sectionHeading = (title) => {
+                checkPageBreak(30);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(108, 92, 231);
+                doc.text(title.toUpperCase(), margin, y);
+                doc.setDrawColor(108, 92, 231);
+                doc.setLineWidth(0.75);
+                doc.line(margin, y + 4, pageWidth - margin, y + 4);
+                doc.setTextColor(20, 20, 30);
+                addSpace(20);
+            };
+            const bodyText = (text, size = 10, bold = false) => {
+                doc.setFont('helvetica', bold ? 'bold' : 'normal');
+                doc.setFontSize(size);
+                const lines = doc.splitTextToSize(text, maxWidth);
+                lines.forEach(line => {
+                    checkPageBreak(16);
+                    doc.text(line, margin, y);
+                    addSpace(14);
+                });
+            };
+
+            // Header
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(22);
+            doc.setTextColor(10, 10, 15);
+            doc.text(s.name || 'Your Name', margin, y);
+            addSpace(20);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(90, 90, 100);
+            const contactLine = [s.email, s.phone, s.location, s.linkedin].filter(Boolean).join('   |   ');
+            if (contactLine) { doc.text(contactLine, margin, y); addSpace(24); } else { addSpace(10); }
+
+            if (s.summary) {
+                sectionHeading('Summary');
+                bodyText(s.summary);
+                addSpace(10);
+            }
+
+            if (s.education.some(e => e.degree || e.institution)) {
+                sectionHeading('Education');
+                s.education.forEach(e => {
+                    if (!e.degree && !e.institution) return;
+                    bodyText([e.degree, e.institution].filter(Boolean).join(' — '), 10.5, true);
+                    const meta = [e.year, e.gpa ? 'GPA ' + e.gpa : ''].filter(Boolean).join('   ');
+                    if (meta) bodyText(meta, 9.5);
+                    addSpace(6);
+                });
+            }
+
+            if (s.experience.some(e => e.title || e.company)) {
+                sectionHeading('Experience');
+                s.experience.forEach(e => {
+                    if (!e.title && !e.company) return;
+                    bodyText([e.title, e.company].filter(Boolean).join(' — '), 10.5, true);
+                    if (e.duration) bodyText(e.duration, 9.5);
+                    if (e.description) bodyText(e.description, 10);
+                    addSpace(6);
+                });
+            }
+
+            if (s.projects.some(p => p.name)) {
+                sectionHeading('Projects');
+                s.projects.forEach(p => {
+                    if (!p.name) return;
+                    bodyText([p.name, p.stack].filter(Boolean).join(' — '), 10.5, true);
+                    if (p.description) bodyText(p.description, 10);
+                    addSpace(6);
+                });
+            }
+
+            if (s.skills) {
+                sectionHeading('Skills');
+                bodyText(s.skills.split(',').map(x => x.trim()).filter(Boolean).join('   •   '));
+                addSpace(10);
+            }
+
+            if (s.certifications) {
+                sectionHeading('Certifications & Achievements');
+                bodyText(s.certifications.split(',').map(x => x.trim()).filter(Boolean).join('   •   '));
+            }
+
+            // Footer credit
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(160, 160, 170);
+                doc.text('Created and developed by Kavy Soni · Luxora AI', margin, doc.internal.pageSize.getHeight() - 24);
+            }
+
+            const filename = (s.name ? s.name.replace(/[^a-z0-9]+/gi, '_') : 'Resume') + '_Resume.pdf';
+            doc.save(filename);
+            showToast('Resume downloaded as PDF!');
+        }
+
+        // ============================================================
+        // ATS CHECKER
+        // ============================================================
+
+        function renderAtsChecker() {
+            if (!requireAuth()) return '';
+            return `
+            <div class="page-enter section-padding py-12 md:py-16">
+              <div class="max-w-content mx-auto max-w-2xl">
+                <div class="text-center mb-10">
+                  <span class="chip mb-3"><i class="fas fa-robot"></i> AI Powered</span>
+                  <h1 class="heading-lg">ATS Resume Checker</h1>
+                  <p class="text-gray-500 mt-2">Paste your resume text below and get an instant ATS compatibility score with improvement suggestions.</p>
+                </div>
+                <div class="glass-card p-8">
+                  <form onsubmit="return checkATS(event)" class="flex flex-col gap-4">
+                    <label class="font-medium text-sm">Paste your resume content:</label>
+                    <textarea rows="10" class="input-field font-mono text-sm" id="ats-text" placeholder="Paste your resume text here...">Experienced frontend engineer skilled in React, TypeScript, and performance optimization. Built scalable web applications used by millions. Strong understanding of modern CSS, responsive design, and testing.</textarea>
+                    <button type="submit" class="btn-primary w-full justify-center"><i class="fas fa-microchip"></i> Check ATS Score</button>
+                  </form>
+                  <div id="ats-result" class="mt-6 hidden">
+                    <hr class="mb-6 dark:border-white/5">
+                    <div class="flex items-center gap-6">
+                      <div class="progress-ring flex-shrink-0" id="ats-ring" style="--pct:0%">
+                        <div class="progress-ring-inner" id="ats-score-display">0</div>
+                      </div>
+                      <div>
+                        <h3 class="font-semibold text-lg">ATS Compatibility Score</h3>
+                        <p class="text-sm text-gray-500" id="ats-verdict">Loading...</p>
+                      </div>
+                    </div>
+                    <div class="mt-6">
+                      <h4 class="font-semibold text-sm mb-3">💡 Improvement Suggestions</h4>
+                      <ul id="ats-suggestions" class="list-disc pl-5 text-sm text-gray-600 dark:text-gray-400 space-y-1"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function checkATS(e) {
+            e.preventDefault();
+            const text = document.getElementById('ats-text')?.value || '';
+            if (!text.trim()) { showToast('Please paste your resume text', 'error'); return false; }
+
+            // Simulate ATS scoring
+            const keywords = ['react', 'typescript', 'javascript', 'python', 'aws', 'docker', 'sql', 'node.js', 'css', 'html',
+                'git', 'api', 'agile', 'testing', 'performance'
+            ];
+            const found = keywords.filter(k => text.toLowerCase().includes(k));
+            const score = Math.min(95, 45 + found.length * 5 + (text.length > 200 ? 10 : 0) + (text.split(/\s+/).length > 50 ?
+                5 : 0));
+            const displayScore = Math.min(100, score);
+
+            const result = document.getElementById('ats-result');
+            result.classList.remove('hidden');
+            document.getElementById('ats-ring').style.setProperty('--pct', displayScore + '%');
+            document.getElementById('ats-score-display').textContent = displayScore;
+
+            let verdict = '';
+            if (displayScore >= 80) verdict = '✅ Excellent! Your resume is highly ATS-compatible.';
+            else if (displayScore >= 60) verdict = '⚠️ Good, but there is room for improvement.';
+            else verdict = '❌ Needs significant improvement. Follow the suggestions below.';
+            document.getElementById('ats-verdict').textContent = verdict;
+
+            const suggestions = [];
+            if (!text.toLowerCase().includes('react')) suggestions.push('Add React to your skills section.');
+            if (!text.toLowerCase().includes('typescript')) suggestions.push('Mention TypeScript experience.');
+            if (!text.toLowerCase().includes('performance')) suggestions.push(
+            'Highlight performance optimization work.');
+            if (text.split(/\s+/).length < 80) suggestions.push(
+            'Expand your resume with more details about your experience.');
+            if (!text.toLowerCase().includes('git')) suggestions.push('Include version control (Git) in your skills.');
+
+            const ul = document.getElementById('ats-suggestions');
+            ul.innerHTML = suggestions.map(s => `<li>${s}</li>`).join('') ||
+                '<li>No major issues found. Your resume looks great!</li>';
+
+            showToast('ATS check complete! Score: ' + displayScore);
+            return false;
+        }
+
+        // ============================================================
+        // ROUTER
+        // ============================================================
+
+        const routeMap = {
+            'home': renderHomePage,
+            'jobs': renderJobsPage,
+            'internships': renderInternshipsPage,
+            'companies': renderCompaniesPage,
+            'roadmaps': renderRoadmapsPage,
+            'about': renderAboutPage,
+            'contact': renderContactPage,
+            'faq': renderFaqPage,
+            'privacy': renderPrivacyPage,
+            'login': renderLoginPage,
+            'signup': renderSignupPage,
+            'dashboard-candidate': renderCandidateDashboard,
+            'dashboard-recruiter': renderRecruiterDashboard,
+            'saved-jobs': renderSavedJobsPage,
+            'applications': renderApplicationsPage,
+            'profile': renderProfilePage,
+            'resume-builder': renderResumeBuilder,
+            'ats-checker': renderAtsChecker,
+        };
+
+        function renderPage(page) {
+            const main = document.getElementById('main-content');
+            const renderFn = routeMap[page] || routeMap['home'];
+            const html = renderFn();
+            main.innerHTML = html;
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.toggle('active', el.dataset.page === page);
+            });
+            // Re-attach event listeners for dynamic content
+            attachDelegatedEvents();
+            // Update auth UI in case it changed
+            updateAuthUI();
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // EVENT DELEGATION
+        // ============================================================
+
+        function attachDelegatedEvents() {
+            document.addEventListener('click', function(e) {
+                // Save job
+                const saveBtn = e.target.closest('.save-btn');
+                if (saveBtn) {
+                    e.preventDefault();
+                    if (!requireAuth()) return;
+                    const jobId = saveBtn.dataset.jobId;
+                    if (!jobId) return;
+                    const idx = savedJobs.indexOf(jobId);
+                    if (idx > -1) {
+                        savedJobs.splice(idx, 1);
+                        showToast('Job removed from saved');
+                    } else {
+                        savedJobs.push(jobId);
+                        showToast('Job saved!');
+                    }
+                    localStorage.setItem('luxora_savedJobs', JSON.stringify(savedJobs));
+                    // Re-render jobs to update icon
+                    const page = getCurrentPage();
+                    if (page === 'jobs') renderPage('jobs');
+                    else if (page === 'saved-jobs') renderPage('saved-jobs');
+                    else renderPage(page);
+                    return;
+                }
+
+                // Apply job
+                const applyBtn = e.target.closest('.apply-btn');
+                if (applyBtn) {
+                    e.preventDefault();
+                    if (!requireAuth()) { openLoginModal(); return; }
+                    const jobId = applyBtn.dataset.jobId;
+                    if (!jobId) return;
+                    const job = JOBS.find(j => j.id === jobId);
+                    if (!job) return;
+                    if (applications.some(a => a.jobId === jobId)) {
+                        showToast('You already applied to this job!', 'error');
+                        return;
+                    }
+                    applications.push({
+                        jobId: jobId,
+                        jobTitle: job.title,
+                        company: job.company,
+                        date: new Date().toLocaleDateString()
+                    });
+                    localStorage.setItem('luxora_applications', JSON.stringify(applications));
+                    showToast('Applied to ' + job.title + ' at ' + job.company + '!');
+                    return;
+                }
+
+                // Apply internship
+                const internBtn = e.target.closest('.apply-intern-btn');
+                if (internBtn) {
+                    e.preventDefault();
+                    if (!requireAuth()) { openLoginModal(); return; }
+                    const internId = internBtn.dataset.internId;
+                    if (!internId) return;
+                    const intern = INTERNSHIPS.find(i => i.id === internId);
+                    if (!intern) return;
+                    if (applications.some(a => a.jobId === internId)) {
+                        showToast('You already applied to this internship!', 'error');
+                        return;
+                    }
+                    applications.push({
+                        jobId: internId,
+                        jobTitle: intern.title,
+                        company: intern.company,
+                        date: new Date().toLocaleDateString()
+                    });
+                    localStorage.setItem('luxora_applications', JSON.stringify(applications));
+                    showToast('Applied to ' + intern.title + ' at ' + intern.company + '!');
+                    return;
+                }
+
+                // Smooth scroll for anchor links
+                const link = e.target.closest('a[href^="#"]');
+                if (link) {
+                    e.preventDefault();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+            });
+        }
+
+        // FAQ accordion toggle
+        document.addEventListener('click', function(e) {
+            const faqCard = e.target.closest('.glass-card.cursor-pointer');
+            if (faqCard && faqCard.querySelector('.hidden')) {
+                const answer = faqCard.querySelector('p.hidden');
+                const icon = faqCard.querySelector('.fa-chevron-down');
+                if (answer) {
+                    answer.classList.toggle('hidden');
+                    if (icon) icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' :
+                        'rotate(180deg)';
+                }
+            }
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        function init() {
+            // Apply dark mode
+            if (darkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('dark-icon')?.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            // Dark mode toggle
+            document.getElementById('dark-mode-btn')?.addEventListener('click', function() {
+                darkMode = !darkMode;
+                localStorage.setItem('luxora_dark', darkMode);
+                document.documentElement.classList.toggle('dark');
+                const icon = document.getElementById('dark-icon');
+                if (darkMode) {
+                    icon?.classList.replace('fa-moon', 'fa-sun');
+                } else {
+                    icon?.classList.replace('fa-sun', 'fa-moon');
+                }
+            });
+
+            // Hash routing
+            window.addEventListener('hashchange', function() {
+                const page = getCurrentPage();
+                renderPage(page);
+            });
+
+            updateAuthUI();
+
+            // Initial render
+            const page = getCurrentPage();
+            renderPage(page);
+
+            // Close mobile nav on resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    document.getElementById('mobile-nav')?.classList?.add('hidden');
+                }
+            });
+
+            // Login modal close on overlay click
+            document.getElementById('login-modal')?.addEventListener('click', function(e) {
+                if (e.target === this) closeLoginModal();
+            });
+
+            // Load saved data
+            savedJobs = JSON.parse(localStorage.getItem('luxora_savedJobs')) || [];
+            applications = JSON.parse(localStorage.getItem('luxora_applications')) || [];
+            resumes = JSON.parse(localStorage.getItem('luxora_resumes')) || [];
+
+            console.log('🚀 Luxora AI initialized');
+            console.log('👤 User:', currentUser);
+            console.log('💾 Saved jobs:', savedJobs.length);
+            console.log('📄 Applications:', applications.length);
+        }
+
+        // Run
+        document.addEventListener('DOMContentLoaded', init);
+        if (document.readyState === 'complete') init();
+        else document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+</body>
+</html>
